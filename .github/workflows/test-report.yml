@@ -14,7 +14,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+    - name: Check whether the producer build blocked tests
+      id: producer
+      if: github.event.workflow_run.conclusion == 'failure'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PRODUCER_RUN_ID: ${{ github.event.workflow_run.id }}
+        PRODUCER_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      run: |
+        set -euo pipefail
+        [[ "$PRODUCER_RUN_ID" =~ ^[0-9]+$ && "$PRODUCER_ATTEMPT" =~ ^[0-9]+$ ]]
+        blocked=$(gh api --paginate \
+          "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN_ID/attempts/$PRODUCER_ATTEMPT/jobs" |
+          jq -rs '[.[].jobs[] | select(.name == "run tests")] |
+            length == 1 and any(.[]; .conclusion == "failure" and
+              any(.steps[]?; .name == "Build" and .conclusion == "failure") and
+              any(.steps[]?; .name == "Test" and .conclusion == "skipped"))')
+        echo "blocked=$blocked" >> "$GITHUB_OUTPUT"
+        if [[ "$blocked" == true ]]; then
+          echo '::notice::Test CI failed at Build and skipped Test. There are no test results to report; the producer remains failed.'
+        fi
     - uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+      if: steps.producer.outputs.blocked != 'true'
       with:
         artifact: testResults
         name: test report
