@@ -21,12 +21,6 @@ param subscription_id string = subscription().subscriptionId
 @description('Globally unique App Service name for the MyWorkID application.')
 param api_name string
 
-@allowed([
-  'releaseZip'
-  'sourceBuild'
-])
-param myworkid_deploy_mode string = 'releaseZip'
-
 param backed_appreg_name string = 'ar-MyWorkID-backend'
 param frontend_appreg_name string = 'ar-MyWorkID-frontend'
 
@@ -94,7 +88,6 @@ module myworkid './modules/myworkid.bicep' = {
     location: resource_location
     tenant_id: tenant_id
     api_name: api_name
-    dotnet_runtime: myworkid_deploy_mode == 'sourceBuild' ? '11.0' : '8.0'
     backend_client_id: backend_client_id
     frontend_client_id: frontend_client_id
     dismiss_user_risk_auth_context_id: dismiss_user_risk_auth_context_id

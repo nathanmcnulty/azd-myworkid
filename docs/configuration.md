@@ -1,10 +1,6 @@
 # Configuration
 
-The default `releaseZip` mode is intended for administrators. It downloads:
-
-`https://github.com/glueckkanja/MyWorkID/releases/<version>/download/binaries.zip`
-
-Set `MYWORKID_RELEASE_VERSION` to pin a reviewed release. Set `MYWORKID_DEPLOY_MODE=sourceBuild` for a contributor build with the .NET 11 SDK and Node.js 26 LTS. This selects the .NET 11 App Service stack. The default upstream `releaseZip` mode retains its .NET 8 stack.
+Each deployment packages the checked-in source for .NET 11 App Service. Use a reviewed template revision to select the application source. The former `MYWORKID_DEPLOY_MODE` and `MYWORKID_RELEASE_VERSION` settings have been retired.
 
 The template preserves MyWorkID settings for the App Service, authentication-context IDs, custom domains, Verified ID, Temporary Access Pass, branding, and reduced-permission modes. `azd` prompts for missing Bicep parameters and stores hook inputs in the selected local azd environment.
 

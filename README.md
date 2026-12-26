@@ -14,7 +14,7 @@ This template helps an administrator:
 
 ## Quickstart
 
-Install [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) 1.23.7 or later. Use an account that can deploy the target Azure resources and create the required Entra objects.
+Install [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) 1.23.7 or later, PowerShell 7.6 or later, the .NET 11 SDK, and Node.js 26 LTS with npm. Use an account that can deploy the target Azure resources and create the required Entra objects.
 
 From a new empty directory, run:
 
@@ -22,7 +22,7 @@ From a new empty directory, run:
 azd init -t nathanmcnulty/azd-myworkid && azd up
 ```
 
-The default `releaseZip` flow downloads the published MyWorkID package. Administrators do not need the .NET SDK, Node.js, or npm. Normal cached or browser authentication is used for Azure and Microsoft Entra.
+The template builds the checked-in MyWorkID server and client and deploys the resulting package to .NET 11 App Service. Normal cached or browser authentication is used for Azure and Microsoft Entra.
 
 ## What gets deployed
 
@@ -31,19 +31,17 @@ flowchart LR
   Admin[Administrator] --> AZD[azd guided deployment]
   AZD --> Azure[MyWorkID Azure resources]
   AZD --> Entra[Entra applications and permissions]
-  Package[Published MyWorkID package] --> App[App Service deployment]
+  Package[Source-built MyWorkID package] --> App[App Service deployment]
   Azure --> App
   Entra --> App
 ```
 
-The template uses `azd` and Bicep for Azure, lifecycle hooks for Entra configuration, and App Service for the application. The default release package comes from the upstream MyWorkID GitHub release; `sourceBuild` is an optional contributor workflow.
+The template uses `azd` and Bicep for Azure, lifecycle hooks for Entra configuration, and App Service for the application.
 
 ## Administrator choices
 
 | Choice | Default | When to change it |
 | --- | --- | --- |
-| Deployment mode | `releaseZip` | Use `sourceBuild` only when intentionally building checked-in source |
-| Release version | Latest published package | Pin a reviewed version for repeatable production deployment |
 | Authentication contexts | `c50`, `c51`, `c52` | Replace with the tenant's real context IDs before production use |
 | Custom domain | None | Enable after the required DNS records can be created |
 | Managed certificate | Enabled for a configured subdomain | Disable when TLS is managed externally |

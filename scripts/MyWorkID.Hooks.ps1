@@ -187,14 +187,6 @@ function Ensure-TemplateDefaults {
         Set-AzdEnvironmentValue -Name 'MYWORKID_FRONTEND_APPREG_NAME' -Value 'ar-MyWorkID-frontend'
     }
 
-    if ([string]::IsNullOrWhiteSpace((Get-OptionalEnvValue -Name 'MYWORKID_DEPLOY_MODE'))) {
-        Set-AzdEnvironmentValue -Name 'MYWORKID_DEPLOY_MODE' -Value 'releaseZip'
-    }
-
-    if ([string]::IsNullOrWhiteSpace((Get-OptionalEnvValue -Name 'MYWORKID_RELEASE_VERSION'))) {
-        Set-AzdEnvironmentValue -Name 'MYWORKID_RELEASE_VERSION' -Value 'latest'
-    }
-
     if ([string]::IsNullOrWhiteSpace((Get-OptionalEnvValue -Name 'MYWORKID_ENABLE_APP_SERVICE_MANAGED_CERTIFICATE'))) {
         Set-AzdEnvironmentValue -Name 'MYWORKID_ENABLE_APP_SERVICE_MANAGED_CERTIFICATE' -Value 'true'
     }
