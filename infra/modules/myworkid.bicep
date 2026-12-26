@@ -1,6 +1,7 @@
 param location string
 param tenant_id string
 param api_name string
+param dotnet_runtime string
 param backend_client_id string
 param frontend_client_id string
 param dismiss_user_risk_auth_context_id string
@@ -128,7 +129,7 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
     siteConfig: {
       alwaysOn: true
       minTlsVersion: '1.2'
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'DOTNETCORE|${dotnet_runtime}'
       ftpsState: 'Disabled'
       http20Enabled: true
     }

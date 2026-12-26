@@ -2,6 +2,9 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
+    "myworkid_deploy_mode": {
+      "value": "${MYWORKID_DEPLOY_MODE}"
+    },
     "api_name": {
       "value": "${MYWORKID_API_NAME}"
     },

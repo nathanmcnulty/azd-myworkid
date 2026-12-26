@@ -1,7 +1,7 @@
 import { PasswordReset } from "./function-plane-components/password-reset";
 import { CreateTAP } from "./function-plane-components/create-tap";
 import { DismissUserRisk } from "./function-plane-components/dismiss-userisk";
-import { useEffect, useState } from "react";
+import { type JSX, useEffect, useState } from "react";
 import {
   getPendingAction,
   handleRedirectPromise,

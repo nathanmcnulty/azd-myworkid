@@ -27,7 +27,7 @@ export const UserDisplay = () => {
     data: undefined,
   });
 
-  const riskStatePollingIntervalRef = useRef<NodeJS.Timeout>();
+  const riskStatePollingIntervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   const updateRiskState = useCallback(() => {
     getUserRiskState()
