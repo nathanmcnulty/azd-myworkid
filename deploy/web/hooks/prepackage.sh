@@ -24,6 +24,10 @@ DIST_ROOT="$DEPLOY_ROOT/.azd/dist"
 TMP_ROOT="$DEPLOY_ROOT/.azd/tmp"
 DEPLOY_MODE=${MYWORKID_DEPLOY_MODE:-releaseZip}
 
+if [ "$DEPLOY_MODE" = "sourceBuild" ]; then
+  node "$CLIENT_ROOT/check-node.cjs"
+fi
+
 rm -rf "$DIST_ROOT"
 mkdir -p "$DIST_ROOT" "$TMP_ROOT"
 
