@@ -36,6 +36,11 @@ if ([string]::IsNullOrWhiteSpace($deployMode)) {
     $deployMode = 'releaseZip'
 }
 
+if ($deployMode -eq 'sourceBuild') {
+    node (Join-Path $clientRoot 'check-node.cjs')
+    if ($LASTEXITCODE -ne 0) { throw 'Client Node.js version check failed.' }
+}
+
 if (Test-Path $distRoot) {
     Remove-Item -LiteralPath $distRoot -Recurse -Force
 }
@@ -69,7 +74,9 @@ switch ($deployMode) {
         Push-Location $clientRoot
         try {
             npm ci
+            if ($LASTEXITCODE -ne 0) { throw 'Client install failed.' }
             npm run build
+            if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
         }
         finally {
             Pop-Location
@@ -78,6 +85,7 @@ switch ($deployMode) {
         Push-Location $serverRoot
         try {
             dotnet publish .\MyWorkID.Server.csproj -c Release -o $distRoot
+            if ($LASTEXITCODE -ne 0) { throw 'Server publish failed.' }
         }
         finally {
             Pop-Location

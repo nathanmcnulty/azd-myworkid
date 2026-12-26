@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+Use the latest Node.js 26 LTS patch and bundled npm. See the [development guide](../../docs/development.md) for client and MSBuild setup.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
