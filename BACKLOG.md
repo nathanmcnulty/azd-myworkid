@@ -1,7 +1,8 @@
-# Backlog
+# Work tracking
 
-Use [the task list](docs/backlog.md) and its [canonical JSON](docs/backlog.json).
+Use [GitHub Issues](https://github.com/nathanmcnulty/azd-myworkid/issues) to track work.
 
-The Markdown view is generated. Edit the JSON, then regenerate the view using the reference tooling. Existing TODO, roadmap and execution files retain design and historical evidence; their remaining work is reconciled through this backlog.
+## Existing issues
 
-Before claiming work, read applicable instructions, check current source, active worktree owners and dependencies. `proposed` is an idea awaiting selection; `ready` is bounded local work. A backlog status never authorizes live deployment, tenant writes, delivery, publication, merges, cleanup or required-check changes.
+- **MWID-002** — Qualify package, domain, authentication-context and optional Verified ID paths. [#53](https://github.com/nathanmcnulty/azd-myworkid/issues/53)
+- **MWID-007** — Resolve remaining braces dependency advisory after an available fix. [#53](https://github.com/nathanmcnulty/azd-myworkid/issues/53)
