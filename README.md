@@ -84,3 +84,35 @@ azd down --purge
 Tenant application objects, Conditional Access policies, externally managed DNS, and other tenant configuration are not implicitly removed. Review the exact objects and follow [operations](docs/operations.md#cleanup) before deleting tenant state.
 
 This template packages an upstream product. Review the [MyWorkID documentation](https://github.com/glueckkanja/MyWorkID/wiki/Installation) and its licensing/support terms before production use.
+
+## Local template upgrades
+
+From the initialized project's root, use the helper from a separate trusted
+Git checkout of the approved target. The checkout must have both version tags.
+Use versions that match the installed source and approved target.
+
+```powershell
+../upstream/scripts/Update-Solution.ps1 -Source ../upstream -From v0.0.1-beta -To v0.0.2-beta
+```
+
+Review the preview and migration notes before repeating with `-Apply`.
+The helper updates project source and preserves `.azure/`, local reports,
+and GitHub workflows. Follow [Operations](docs/operations.md) before
+any deployment or recovery operation. An installation without a verified
+source tag needs manual review.
+
+The original `v0.0.1-beta` source uses the explicit CLI review above.
+Release metadata uses a stable predecessor when one exists.
+
+To prepare update metadata, check out the exact approved tag and confirm the
+version in `azure.yaml` matches it. Set `NOTES` to the migration guidance.
+Choose `routine`, `permissions`, `configuration`, `both`, or `review` when
+uncertain, including changes to host-specific configuration.
+
+```powershell
+$env:NOTES = '<release and migration guidance>'
+python3 scripts/solution_release.py 0.0.2-beta (git rev-parse HEAD) review > azd-solution-update.json
+```
+
+The generator describes the previous stable release when one exists. Attach
+the notice through the approved release process for the same tag.

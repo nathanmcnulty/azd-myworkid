@@ -2,7 +2,7 @@
 
 name: myworkid
 metadata:
-  template: myworkid@0.0.1-beta
+  template: myworkid@0.0.2-beta
 infra:
   provider: bicep
   path: infra
