@@ -10,6 +10,8 @@ on:
   push:
     paths:
       - "src/**"
+      - "deploy/web/hooks/**"
+      - ".github/workflows/build-binaries.yml"
     branches:
       - "main"
 
@@ -17,16 +19,12 @@ permissions:
   contents: read
 
 env:
-  PROJECT_ROOT_DIRECTORY: "./src/MyWorkID.Server"
-  DOTNET_VERSION: "8.0.x"
+  DOTNET_VERSION: "11.0.x"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: ${{env.PROJECT_ROOT_DIRECTORY}}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -35,7 +33,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles(env.PROJECT_ROOT_DIRECTORY) }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('src/MyWorkID.Server/packages.lock.json') }}
 
       # Setup .NET Core SDK
       - name: Setup .NET Core
@@ -43,14 +41,23 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: Build with dotnet
-        run: dotnet build --configuration Release
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: src/MyWorkID.Client/package-lock.json
+      - name: Build the deployment package from source
+        shell: pwsh
+        run: |
+          ./deploy/web/hooks/prepackage.ps1
+          Move-Item -LiteralPath ./deploy/web/.azd/dist -Destination ./src/MyWorkID.Server/publish
 
-      - name: dotnet publish
-        run: dotnet publish --configuration Release --no-build --output ./publish
+      - name: Lint the packaged client source
+        working-directory: src/MyWorkID.Client
+        run: npm run lint
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binaries_${{github.sha}}
-          path: ${{env.PROJECT_ROOT_DIRECTORY}}/publish
+          path: src/MyWorkID.Server/publish

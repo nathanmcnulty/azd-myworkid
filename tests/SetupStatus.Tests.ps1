@@ -262,3 +262,12 @@ Describe 'Command-line input boundary' {
         ($output|Out-String)|Should -Not -Match 'SECRET-SENTINEL'
     }
 }
+
+Describe 'Linux App Service deployment runtime' {
+    It 'uses the regional Microsoft.Web provider literal for .NET 11' {
+        $bicep = Get-Content -LiteralPath "$PSScriptRoot/../infra/modules/myworkid.bicep" -Raw
+        $runtime = [regex]::Matches($bicep, "(?m)^\s*linuxFxVersion:\s*'([^']+)'")
+        $runtime.Count | Should -Be 1
+        $runtime[0].Groups[1].Value | Should -BeExactly 'dotnet|11'
+    }
+}

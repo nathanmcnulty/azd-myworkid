@@ -1,10 +1,8 @@
 # Development
 
-Administrators should use the default `releaseZip` mode and do not need local build tooling.
+The deployment and CI artifact builds use PowerShell 7.6+, .NET SDK 11, and Node.js 26 LTS with npm. The package hook builds `src/MyWorkID.Client` with npm, publishes `src/MyWorkID.Server` with locked NuGet dependencies, and stages the combined output in `deploy/web/.azd/dist`.
 
-Contributors using `sourceBuild` need .NET SDK 8, Node.js, and npm. That mode builds `src/MyWorkID.Client` with npm and `src/MyWorkID.Server` with `dotnet publish`, then stages the combined output for `azd deploy`.
-
-Keep contributor tooling, package changes, and release validation separate from the administrator deployment path. Validate the selected upstream version and generated package before publication.
+Run `azd package web --output-path ./myworkid.zip` in an initialized local environment to inspect the deployment archive before provisioning.
 
 Run `./scripts/Test-SetupStatus.ps1` with PowerShell 7.6+, then the existing
 `dotnet restore`, `dotnet build --configuration Release --no-restore` and

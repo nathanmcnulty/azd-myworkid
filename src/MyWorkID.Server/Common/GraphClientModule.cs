@@ -16,7 +16,7 @@ namespace MyWorkID.Server.Common
         /// <param name="environment">The web host environment.</param>
         public static void ConfigureServices(IServiceCollection services, IConfigurationManager configurationManager, IWebHostEnvironment environment)
         {
-            services.AddSingleton(new GraphServiceClient(new ChainedTokenCredential(new ManagedIdentityCredential(), new DefaultAzureCredential())));
+            services.AddSingleton(new GraphServiceClient(new ChainedTokenCredential(new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned), new DefaultAzureCredential())));
         }
     }
 }

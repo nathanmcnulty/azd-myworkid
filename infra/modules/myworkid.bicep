@@ -128,7 +128,7 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
     siteConfig: {
       alwaysOn: true
       minTlsVersion: '1.2'
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'dotnet|11'
       ftpsState: 'Disabled'
       http20Enabled: true
     }

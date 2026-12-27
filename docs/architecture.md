@@ -4,8 +4,7 @@ The template replaces the upstream Terraform-led installation path with Azure De
 
 - `azd` and Bicep provision the Azure resources;
 - lifecycle hooks use Microsoft Graph REST to prepare Entra applications and permissions;
-- `releaseZip` downloads a published upstream `binaries.zip` package and deploys it to App Service;
-- `sourceBuild` builds the checked-in client and server source before deployment.
+- the package hook builds the checked-in client and server and stages a .NET 11 package for App Service.
 
 The Azure, Entra, application-package, DNS, and Conditional Access boundaries remain separate. A successful Azure deployment does not prove that tenant-specific authentication contexts, Conditional Access, Verified ID secrets, DNS, or public TLS are complete.
 
